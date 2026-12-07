@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Contraseñas</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <h1>Generador de Contraseñas</h1>
+      </div>
+    </header>
+
+    <section class="output-section">
+      <div class="password-box">
+        <input
+          type="text"
+          id="passwordOutput"
+          class="password-input"
+          readonly
+          aria-label="Contraseña generada"
+          spellcheck="false"
+          autocomplete="off"
+        />
+        <div class="password-actions">
+          <button
+            type="button"
+            id="refreshBtn"
+            class="icon-btn"
+            title="Generar nueva contraseña"
+            aria-label="Generar nueva contraseña"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="copyBtn"
+            class="copy-btn"
+            title="Copiar contraseña"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyLabel">Copiar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="strength-row">
+        <div class="strength-track">
+          <div id="strengthBar" class="strength-bar"></div>
+        </div>
+        <span id="strengthText" class="strength-text">—</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="length-control">
+        <div class="length-header">
+          <label for="lengthSlider">Longitud</label>
+          <span id="lengthValue" class="length-badge">16</span>
+        </div>
+        <input
+          type="range"
+          id="lengthSlider"
+          min="6"
+          max="64"
+          value="16"
+          aria-label="Longitud de la contraseña"
+        />
+      </div>
+
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="checkbox" id="optUppercase" checked />
+          <span class="option-label">Mayúsculas <small>(A-Z)</small></span>
+        </label>
+
+        <label class="option-item">
+          <input type="checkbox" id="optLowercase" checked />
+          <span class="option-label">Minúsculas <small>(a-z)</small></span>
+        </label>
+
+        <label class="option-item">
+          <input type="checkbox" id="optNumbers" checked />
+          <span class="option-label">Números <small>(0-9)</small></span>
+        </label>
+
+        <label class="option-item">
+          <input type="checkbox" id="optSymbols" checked />
+          <span class="option-label">Símbolos <small>(!@#$...)</small></span>
+        </label>
+      </div>
+
+      <label class="option-item option-full">
+        <input type="checkbox" id="optExcludeAmbiguous" />
+        <span class="option-label">Excluir ambiguos <small>(0, O, l, 1, I)</small></span>
+      </label>
+    </section>
+
+    <button type="button" id="generateBtn" class="primary-btn">
+      Generar contraseña
+    </button>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
