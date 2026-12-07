@@ -1,6 +1,6 @@
 # Generador de Contraseñas Seguras (Extensión de Chrome)
 
-Extensión ligera para Google Chrome (Manifest V3) que genera contraseñas aleatorias y seguras de forma **100 % local**, sin rastreadores ni conexiones externas.
+Extensión ligera para Google Chrome (Manifest V3) que genera contraseñas y frases de paso seguras de forma **100 % local**, sin rastreadores ni conexiones externas.
 
 👉 **[Instalar desde Chrome Web Store](https://chromewebstore.google.com/detail/generador-de-contrase%C3%B1as/dbhhdcmkjobhbahpffhlbbdfapfpmnpd)**
 
@@ -8,12 +8,15 @@ Extensión ligera para Google Chrome (Manifest V3) que genera contraseñas aleat
 
 ## Características
 
+- **3 modos de generación:**
+  - **Estándar:** Longitud de 6 a 64 caracteres, mayúsculas (`A-Z`), minúsculas (`a-z`), números (`0-9`), símbolos y exclusión de caracteres ambiguos (`0, O, l, 1, I`).
+  - **Avanzado:** Mínimos configurables por categoría, lista personalizada de símbolos permitidos, exclusión libre de caracteres y prevención de caracteres repetidos seguidos.
+  - **Frase de paso (*Passphrase*):** Lista local de 520 palabras memorables, de 3 a 10 palabras, separador configurable, capitalización y número opcional.
+- **Generación múltiple:** Genera de **1 a 20 contraseñas** a la vez con vista ampliada a 2 columnas, copia individual y botón para copiar todas.
 - **Aleatoriedad criptográfica:** Utiliza `crypto.getRandomValues()` con muestreo por rechazo (sin sesgo de módulo) y mezcla Fisher-Yates.
-- **Longitud personalizable:** Entre **6 y 64 caracteres** (16 por defecto).
-- **Conjuntos de caracteres configurables:** Mayúsculas (`A-Z`), minúsculas (`a-z`), números (`0-9`) y símbolos (`!@#$%^&*()-_=+[]{};:,.<>?`), garantizando al menos un carácter de cada categoría seleccionada.
-- **Excluir caracteres ambiguos:** Opción para omitir `0, O, l, 1, I`.
-- **Indicador de fortaleza:** Barra visual y nivel (*Débil*, *Media*, *Fuerte*, *Muy fuerte*) calculado según la entropía.
-- **Copia en un clic:** Copia la contraseña al portapapeles con confirmación visual y guarda tus preferencias localmente en `localStorage`.
+- **Multiidioma automático:** Se adapta automáticamente al idioma del navegador (**Español**, **Català** o **English**).
+- **Tema automático:** Se adapta automáticamente al modo claro u oscuro del navegador (`prefers-color-scheme`).
+- **Indicador de fortaleza:** Barra visual y nivel calculado según la entropía.
 
 ## Privacidad
 
@@ -33,7 +36,9 @@ Extensión ligera para Google Chrome (Manifest V3) que genera contraseñas aleat
 
 ## Estructura del proyecto
 
-- `manifest.json` — Configuración Manifest V3 de la extensión.
+- `manifest.json` — Configuración Manifest V3 de la extensión (`v1.1.0`).
 - `popup.html` / `popup.css` / `popup.js` — Interfaz y lógica del generador.
+- `i18n.js` — Traducciones (`es`, `ca`, `en`) y detección de idioma del navegador.
+- `wordlist.js` — Lista local de palabras para frases de paso.
 - `icons/` — Iconos de la extensión (`16`, `48` y `128` px).
 - `promo-1280x800.png` — Imagen promocional para la Chrome Web Store.

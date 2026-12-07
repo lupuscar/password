@@ -11,12 +11,9 @@
     <header class="header">
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
+          <img src="icons/icon48.png" alt="" width="26" height="26" />
         </span>
-        <h1>Generador de Contraseñas</h1>
+        <h1 data-i18n="appTitle">Generador de Contraseñas</h1>
       </div>
     </header>
 
@@ -36,26 +33,21 @@
             type="button"
             id="refreshBtn"
             class="icon-btn"
-            title="Generar nueva contraseña"
-            aria-label="Generar nueva contraseña"
+            title="Generar nueva"
+            aria-label="Generar nueva"
           >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
               <polyline points="1 20 1 14 7 14"></polyline>
               <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
             </svg>
           </button>
-          <button
-            type="button"
-            id="copyBtn"
-            class="copy-btn"
-            title="Copiar contraseña"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" id="copyBtn" class="copy-btn" title="Copiar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            <span id="copyLabel">Copiar</span>
+            <span id="copyLabel" data-i18n="copy">Copiar</span>
           </button>
         </div>
       </div>
@@ -68,55 +60,154 @@
       </div>
     </section>
 
-    <section class="controls">
+    <nav class="tabs" role="tablist" aria-label="Modo de generación">
+      <button type="button" class="tab-btn active" data-tab="standard" data-i18n="tabStandard" role="tab" aria-selected="true">
+        Estándar
+      </button>
+      <button type="button" class="tab-btn" data-tab="advanced" data-i18n="tabAdvanced" role="tab" aria-selected="false">
+        Avanzado
+      </button>
+      <button type="button" class="tab-btn" data-tab="passphrase" data-i18n="tabPassphrase" role="tab" aria-selected="false">
+        Frase de paso
+      </button>
+    </nav>
+
+    <!-- TAB 1: STANDARD -->
+    <section id="tab-standard" class="controls tab-panel active">
       <div class="length-control">
         <div class="length-header">
-          <label for="lengthSlider">Longitud</label>
+          <label for="lengthSlider" data-i18n="length">Longitud</label>
           <span id="lengthValue" class="length-badge">16</span>
         </div>
-        <input
-          type="range"
-          id="lengthSlider"
-          min="6"
-          max="64"
-          value="16"
-          aria-label="Longitud de la contraseña"
-        />
+        <input type="range" id="lengthSlider" min="6" max="64" value="16" />
       </div>
 
       <div class="options-grid">
         <label class="option-item">
           <input type="checkbox" id="optUppercase" checked />
-          <span class="option-label">Mayúsculas <small>(A-Z)</small></span>
+          <span class="option-label"><span data-i18n="uppercase">Mayúsculas</span> <small>(A-Z)</small></span>
         </label>
-
         <label class="option-item">
           <input type="checkbox" id="optLowercase" checked />
-          <span class="option-label">Minúsculas <small>(a-z)</small></span>
+          <span class="option-label"><span data-i18n="lowercase">Minúsculas</span> <small>(a-z)</small></span>
         </label>
-
         <label class="option-item">
           <input type="checkbox" id="optNumbers" checked />
-          <span class="option-label">Números <small>(0-9)</small></span>
+          <span class="option-label"><span data-i18n="numbers">Números</span> <small>(0-9)</small></span>
         </label>
-
         <label class="option-item">
           <input type="checkbox" id="optSymbols" checked />
-          <span class="option-label">Símbolos <small>(!@#$...)</small></span>
+          <span class="option-label"><span data-i18n="symbols">Símbolos</span> <small>(!@#$)</small></span>
         </label>
       </div>
 
       <label class="option-item option-full">
         <input type="checkbox" id="optExcludeAmbiguous" />
-        <span class="option-label">Excluir ambiguos <small>(0, O, l, 1, I)</small></span>
+        <span class="option-label"><span data-i18n="excludeAmbiguous">Excluir ambiguos</span> <small>(0, O, l, 1, I)</small></span>
       </label>
     </section>
 
-    <button type="button" id="generateBtn" class="primary-btn">
-      Generar contraseña
-    </button>
+    <!-- TAB 2: ADVANCED -->
+    <section id="tab-advanced" class="controls tab-panel">
+      <div class="length-control">
+        <div class="length-header">
+          <label for="advLengthSlider" data-i18n="length">Longitud</label>
+          <span id="advLengthValue" class="length-badge">16</span>
+        </div>
+        <input type="range" id="advLengthSlider" min="6" max="64" value="16" />
+      </div>
+
+      <div class="min-grid">
+        <label class="mini-field">
+          <span data-i18n="minUpper">Mín. A-Z</span>
+          <input type="number" id="advMinUpper" min="0" max="16" value="1" />
+        </label>
+        <label class="mini-field">
+          <span data-i18n="minLower">Mín. a-z</span>
+          <input type="number" id="advMinLower" min="0" max="16" value="1" />
+        </label>
+        <label class="mini-field">
+          <span data-i18n="minNumbers">Mín. 0-9</span>
+          <input type="number" id="advMinNumbers" min="0" max="16" value="2" />
+        </label>
+        <label class="mini-field">
+          <span data-i18n="minSymbols">Mín. Símb.</span>
+          <input type="number" id="advMinSymbols" min="0" max="16" value="2" />
+        </label>
+      </div>
+
+      <div class="text-field">
+        <label for="advCustomSymbols" data-i18n="allowedSymbols">Símbolos permitidos</label>
+        <input type="text" id="advCustomSymbols" value="!@#$%^&*()-_=+[]" spellcheck="false" />
+      </div>
+
+      <div class="text-field">
+        <label for="advExcludedChars" data-i18n="excludeChars">Excluir caracteres</label>
+        <input type="text" id="advExcludedChars" placeholder="Ej: 0Ol1I" spellcheck="false" />
+      </div>
+
+      <label class="option-item option-full">
+        <input type="checkbox" id="advNoConsecutive" checked />
+        <span class="option-label" data-i18n="noConsecutive">Evitar caracteres repetidos seguidos</span>
+      </label>
+    </section>
+
+    <!-- TAB 3: PASSPHRASE -->
+    <section id="tab-passphrase" class="controls tab-panel">
+      <div class="length-control">
+        <div class="length-header">
+          <label for="ppWordsSlider" data-i18n="wordCount">Número de palabras</label>
+          <span id="ppWordsValue" class="length-badge">4</span>
+        </div>
+        <input type="range" id="ppWordsSlider" min="3" max="10" value="4" />
+      </div>
+
+      <div class="text-field">
+        <label for="ppSeparator" data-i18n="separator">Separador</label>
+        <select id="ppSeparator">
+          <option value="-" data-i18n="sepHyphen">Guion (-)</option>
+          <option value="_" data-i18n="sepUnderscore">Guion bajo (_)</option>
+          <option value="." data-i18n="sepDot">Punto (.)</option>
+          <option value=" " data-i18n="sepSpace">Espacio ( )</option>
+          <option value="" data-i18n="sepNone">Sin separador</option>
+        </select>
+      </div>
+
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="checkbox" id="ppCapitalize" checked />
+          <span class="option-label" data-i18n="capitalize">Capitalizar</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" id="ppIncludeNumber" checked />
+          <span class="option-label" data-i18n="includeNumber">Incluir número</span>
+        </label>
+      </div>
+    </section>
+
+    <div class="generate-row">
+      <label class="count-box" for="countInput">
+        <span data-i18n="countLabel">Cantidad</span>
+        <input type="number" id="countInput" min="1" max="20" value="1" />
+      </label>
+      <button type="button" id="generateBtn" class="primary-btn" data-i18n="generateBtn">
+        Generar contraseña
+      </button>
+    </div>
+
+    <section id="batchPanel" class="batch-panel" hidden>
+      <div class="batch-header">
+        <span data-i18n="generatedList">Contraseñas generadas</span>
+        <button type="button" id="copyAllBtn" class="copy-all-btn" data-i18n="copyAll">
+          Copiar todas
+        </button>
+      </div>
+      <ul id="batchList" class="batch-list"></ul>
+    </section>
   </main>
 
+  <script src="i18n.js"></script>
+  <script src="wordlist.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
